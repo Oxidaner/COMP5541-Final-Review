@@ -414,6 +414,40 @@ body {
 }
 .trap-box .box-title { color: var(--accent); }
 
+/* Exam Intelligence Strip (给不给公式 / 要不要背 / 怎么考过) */
+.exam-intel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.65rem 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  font-size: 0.85rem;
+  align-items: center;
+}
+.intel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.81rem;
+}
+.intel-must { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.intel-given { background: var(--green-soft); color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 30%, transparent); }
+.intel-freq { background: var(--blue-soft); color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+
+/* Step-by-step zero-skip table */
+.step-table td:first-child {
+  width: 170px;
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg-soft) 55%, transparent);
+}
+
 /* Past Exam Question Cards */
 .section-context {
   background: var(--bg-soft);
@@ -1995,13 +2029,14 @@ code {
         <summary>👁️ 点击展开答案与中英双语详解 (Show Answer &amp; Bilingual Explanation)</summary>
         <div class="ans-body">
           <div class="quick-ans"><strong>✅ 最终答案速览 / Quick Answer：</strong> \(\frac{\partial\ell}{\partial\boldsymbol z}=\boldsymbol a-\boldsymbol e_y\)，即 \(\partial\ell/\partial z_i=a_i-\mathbb 1[i=y]\)。</div>
-          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>第一步：softmax 的偏导（雅可比矩阵）。</b>设 \(S=\sum_le^{z_l}\)，\(a_k=e^{z_k}/S\)。</p>
-  <ul><li>\(k=i\)：\(\frac{\partial a_i}{\partial z_i}=\frac{e^{z_i}S-e^{z_i}e^{z_i}}{S^2}=a_i(1-a_i)\)</li>
-  <li>\(k\ne i\)：\(\frac{\partial a_k}{\partial z_i}=\frac{-e^{z_k}e^{z_i}}{S^2}=-a_ka_i\)</li></ul>
-  <p><b>第二步：链式法则。</b>\(\frac{\partial\ell}{\partial z_i}=\sum_k\frac{\partial\ell}{\partial a_k}\frac{\partial a_k}{\partial z_i}=-\frac1{a_y}\frac{\partial a_y}{\partial z_i}\)。</p>
-  <ul><li>\(i=y\)：\(-\frac1{a_y}a_y(1-a_y)=a_y-1\)</li>
-  <li>\(i\ne y\)：\(-\frac1{a_y}(-a_ya_i)=a_i\)</li></ul>
-  <p>合并：\(\frac{\partial\ell}{\partial\boldsymbol z}=\boldsymbol a-\boldsymbol e_y\in\mathbb R^{C\times1}\)。<b>这个“预测减真值”的形式是 softmax+交叉熵最漂亮的结论。</b></p></div>
+          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>【零基础一步不跳推导】</b></p>
+  <p><b>第 1 步（先复习高中商法则）：</b>分数求导 \(\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\)。设分母总和 \(S = \sum_{l=1}^C e^{z_l}\)，则 \(a_k = \frac{e^{z_k}}{S}\)。注意对总和 \(S\) 求某一项 \(z_i\) 的偏导，别的项都是常数全变 0，只剩 \(\frac{\partial S}{\partial z_i} = e^{z_i}\)！</p>
+  <ul><li><b>当 \(k=i\)（求自己对自己的导数）：</b>分子 \(u=e^{z_i}\) 求导得 \(e^{z_i}\)，分母 \(v=S\) 求导也得 \(e^{z_i}\)：\[\frac{\partial a_i}{\partial z_i} = \frac{e^{z_i}\cdot S - e^{z_i}\cdot e^{z_i}}{S^2} = \frac{e^{z_i}}{S}\cdot\frac{S - e^{z_i}}{S} = a_i(1 - a_i)\]</li>
+  <li><b>当 \(k\ne i\)（求别类概率对本类打分的导数）：</b>分子 \(e^{z_k}\) 里根本不含 \(z_i\)，所以 \(u'=0\)：\[\frac{\partial a_k}{\partial z_i} = \frac{0\cdot S - e^{z_k}\cdot e^{z_i}}{S^2} = -\frac{e^{z_k}}{S}\cdot\frac{e^{z_i}}{S} = -a_k a_i\]</li></ul>
+  <p><b>第 2 步（连进交叉熵）：</b>由 Q15 知只有第 \(y\) 个分量非零（\(-\frac{1}{a_y}\)），所以链式法则求和只剩这一项：\(\frac{\partial\ell}{\partial z_i} = -\frac{1}{a_y}\cdot\frac{\partial a_y}{\partial z_i}\)。分两种情况代入，分子分母的 \(a_y\) 刚好约掉！</p>
+  <ul><li>\(i=y\)：\(-\frac{1}{a_y}\cdot a_y(1-a_y) = -(1-a_y) = \mathbf{a_y - 1}\)；</li>
+  <li>\(i\ne y\)：\(-\frac{1}{a_y}\cdot (-a_y a_i) = \mathbf{a_i}\)。</li></ul>
+  <p>合写成列向量就是 \(\frac{\partial\ell}{\partial\boldsymbol z} = \boldsymbol a - \boldsymbol e_y \in \mathbb R^{C\times1}\)（永远是<b>“预测概率 减 one-hot 真值”</b>！）。</p></div>
           <div class="explain-en"><h4>✍️ Standard Full-Mark English Answer（考场英文满分作答）</h4><p>With \(S=\sum_le^{z_l}\), the softmax Jacobian is \(\partial a_i/\partial z_i=a_i(1-a_i)\) and \(\partial a_k/\partial z_i=-a_ka_i\) for \(k\ne i\). By the chain rule, \(\partial\ell/\partial z_i=-\frac{1}{a_y}\,\partial a_y/\partial z_i\), which equals \(a_y-1\) for \(i=y\) and \(a_i\) for \(i\ne y\). Therefore \(\partial\ell/\partial\boldsymbol z=\boldsymbol a-\boldsymbol e_y\).</p></div>
           <div class="rubric-box"><strong>🎯 模拟考自评采分点：</strong><ul><li>softmax 对角项与非对角项导数 (3分)</li><li>链式法则合并 (2分)</li><li>最终 a − e_y (2分)</li></ul></div>
         </div>
@@ -2020,8 +2055,8 @@ code {
         <summary>👁️ 点击展开答案与中英双语详解 (Show Answer &amp; Bilingual Explanation)</summary>
         <div class="ans-body">
           <div class="quick-ans"><strong>✅ 最终答案速览 / Quick Answer：</strong> \(\frac{\partial\ell}{\partial\boldsymbol W}=(\boldsymbol a-\boldsymbol e_y)\boldsymbol x^T\in\mathbb R^{C\times D}\)。</div>
-          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p>\(z_i=\sum_jW_{ij}x_j+b_i\Rightarrow\frac{\partial z_i}{\partial W_{ij}}=x_j\)，且 \(W_{ij}\) 只影响 \(z_i\)。所以 \(\frac{\partial\ell}{\partial W_{ij}}=\frac{\partial\ell}{\partial z_i}x_j\)。</p>
-  <p>写成矩阵：\(\frac{\partial\ell}{\partial\boldsymbol W}=\frac{\partial\ell}{\partial\boldsymbol z}\boldsymbol x^T\)（外积：\(C\times1\) 乘 \(1\times D\) 得 \(C\times D\)，和 \(\boldsymbol W\) 同形，这是检查维度的好办法）。</p></div>
+          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>【零跳步拆解】</b>\(\boldsymbol z = \boldsymbol W\boldsymbol x + \boldsymbol b\) 写开第 \(i\) 行是 \(z_i = \sum_{j=1}^D W_{ij} x_j + b_i\)。权重 \(W_{ij}\) 只出现在 \(z_i\) 这一行里（不影响别的 \(z_k\)），且求偏导得 \(\frac{\partial z_i}{\partial W_{ij}} = x_j\)。由链式法则：\(\frac{\partial\ell}{\partial W_{ij}} = \frac{\partial\ell}{\partial z_i}\cdot x_j\)。</p>
+  <p><b>怎么写成矩阵且绝不弄错转置方向？</b>看尺寸！\(\boldsymbol W\) 是 \((C\times D)\)；\(\frac{\partial\ell}{\partial\boldsymbol z} = \boldsymbol a - \boldsymbol e_y\) 是 \((C\times 1)\) 竖向量；\(\boldsymbol x\) 是 \((D\times 1)\) 竖向量。只有把 \(\boldsymbol x\) 横过来转置成 \((1\times D)\) 放右边做外积：\((C\times 1)(1\times D) = (C\times D)\)，尺寸才跟 \(\boldsymbol W\) 一模一样！即 \(\frac{\partial\ell}{\partial\boldsymbol W} = (\boldsymbol a - \boldsymbol e_y)\boldsymbol x^T\)。</p></div>
           <div class="explain-en"><h4>✍️ Standard Full-Mark English Answer（考场英文满分作答）</h4><p>Because \(z_i=\sum_jW_{ij}x_j+b_i\), \(\partial\ell/\partial W_{ij}=(\partial\ell/\partial z_i)\,x_j\). In matrix form \(\partial\ell/\partial\boldsymbol W=(\boldsymbol a-\boldsymbol e_y)\boldsymbol x^T\), a \(C\times D\) outer product with the same shape as \(\boldsymbol W\).</p></div>
           <div class="rubric-box"><strong>🎯 模拟考自评采分点：</strong><ul><li>逐元素链式 (3分)</li><li>外积矩阵形式与维度 (3分)</li></ul></div>
         </div>
@@ -2306,8 +2341,8 @@ code {
         <summary>👁️ 点击展开答案与中英双语详解 (Show Answer &amp; Bilingual Explanation)</summary>
         <div class="ans-body">
           <div class="quick-ans"><strong>✅ 最终答案速览 / Quick Answer：</strong> \(\frac{d\hat y_k}{dz_k^{[2]}}=\hat y_k(1-\hat y_k)\)。</div>
-          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p>\(\hat y_k=\frac{e^{z_k}}{Z}\)，且 \(\frac{\partial Z}{\partial z_k}=e^{z_k}\)（\(Z\) 的求和里含 \(e^{z_k}\)）。用商的求导法则：</p>
-  <p>\[\frac{d\hat y_k}{dz_k}=\frac{e^{z_k}Z-e^{z_k}\cdot e^{z_k}}{Z^2}=\frac{e^{z_k}}{Z}\cdot\frac{Z-e^{z_k}}{Z}=\hat y_k(1-\hat y_k)\]</p></div>
+          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>【一步不跳商法则推导】</b>已知 \(\hat y_k = \frac{e^{z_k}}{Z}\)，其中分母 \(Z = e^{z_1} + \dots + e^{z_k} + \dots + e^{z_K}\)。对 \(Z\) 求 \(z_k\) 的偏导，别的项都是常数求导为 0，只剩 \(\frac{\partial Z}{\partial z_k} = e^{z_k}\)。套用高中分数求导商法则 \(\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}\)（这里 \(u = e^{z_k},\; v = Z\)）：</p>
+  <p>\[\frac{d\hat y_k}{dz_k} = \frac{e^{z_k}\cdot Z - e^{z_k}\cdot e^{z_k}}{Z^2} = \frac{e^{z_k}}{Z}\cdot\frac{Z - e^{z_k}}{Z} = \frac{e^{z_k}}{Z}\left(1 - \frac{e^{z_k}}{Z}\right) = \hat y_k(1 - \hat y_k)\]</p></div>
           <div class="explain-en"><h4>✍️ Standard Full-Mark English Answer（考场英文满分作答）</h4><p>With \(\hat y_k=e^{z_k}/Z\) and \(\partial Z/\partial z_k=e^{z_k}\), the quotient rule gives \(\frac{e^{z_k}Z-e^{z_k}e^{z_k}}{Z^2}=\hat y_k(1-\hat y_k)\).</p></div>
           <div class="rubric-box"><strong>🎯 模拟考自评采分点：</strong><ul><li>商法则 (3分)</li><li>Z 对 z_k 的导数 (1分)</li><li>化简结果 (2分)</li></ul></div>
         </div>
@@ -2740,7 +2775,11 @@ code {
         <summary>👁️ 点击展开答案与中英双语详解 (Show Answer &amp; Bilingual Explanation)</summary>
         <div class="ans-body">
           <div class="quick-ans"><strong>✅ 最终答案速览 / Quick Answer：</strong> \(\frac{\partial\ell}{\partial z_4}=\hat y-y=\sigma(z_4)-y\)。</div>
-          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p>\(\frac{\partial\ell}{\partial\hat y}=-\frac y{\hat y}+\frac{1-y}{1-\hat y}=\frac{\hat y-y}{\hat y(1-\hat y)}\)，\(\frac{\partial\hat y}{\partial z_4}=\hat y(1-\hat y)\)。相乘，\(\hat y(1-\hat y)\) 约掉：\(\frac{\partial\ell}{\partial z_4}=\hat y-y\)。</p></div>
+          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>【一步不跳通分约分过程】</b><br>
+  ① 交叉熵 \(\ell = -y\ln\hat y - (1-y)\ln(1-\hat y)\) 对 \(\hat y\) 求导（注意 \(\ln(1-\hat y)\) 求导要乘内层 \(-1\)）：<br>
+  \(\frac{\partial\ell}{\partial\hat y} = -\frac{y}{\hat y} + \frac{1-y}{1-\hat y} = \frac{-y(1-\hat y) + (1-y)\hat y}{\hat y(1-\hat y)} = \frac{-y + y\hat y + \hat y - y\hat y}{\hat y(1-\hat y)} = \frac{\hat y - y}{\hat y(1-\hat y)}\)；<br>
+  ② Sigmoid 导数：\(\frac{\partial\hat y}{\partial z_4} = \hat y(1-\hat y)\)；<br>
+  ③ 链式法则相乘，分子分母的 \(\hat y(1-\hat y)\) 完美约掉：\(\frac{\partial\ell}{\partial z_4} = \mathbf{\hat y - y}\)！</p></div>
           <div class="explain-en"><h4>✍️ Standard Full-Mark English Answer（考场英文满分作答）</h4><p>\(\frac{\partial\ell}{\partial\hat y}=\frac{\hat y-y}{\hat y(1-\hat y)}\) and \(\frac{\partial\hat y}{\partial z_4}=\hat y(1-\hat y)\), so \(\frac{\partial\ell}{\partial z_4}=\hat y-y\).</p></div>
           <div class="rubric-box"><strong>🎯 模拟考自评采分点：</strong><ul><li>ℓ 对 ŷ 的导数 (1分)</li><li>sigmoid 导数 (1分)</li><li>化简 ŷ − y (2分)</li></ul></div>
         </div>
@@ -2759,11 +2798,12 @@ code {
         <summary>👁️ 点击展开答案与中英双语详解 (Show Answer &amp; Bilingual Explanation)</summary>
         <div class="ans-body">
           <div class="quick-ans"><strong>✅ 最终答案速览 / Quick Answer：</strong> \(\frac{\partial\ell}{\partial b_1}=\sum_{m=1}^3\big[(\hat y-y)W_2^T\odot\mathbb 1[z_m\gt0]\big]\)；分量形式：\((\hat y-y)W_2[j]\sum_m\mathbb 1[z_m[j]\gt0]\)。</div>
-          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p>\(z_4=W_2(a_1+a_2+a_3)\)，所以 \(\frac{\partial\ell}{\partial a_m}=(\hat y-y)W_2^T\)（对每个分支相同）。</p>
-  <p>ReLU：\(\frac{\partial\ell}{\partial z_m}=(\hat y-y)W_2^T\odot\mathbb 1[z_m\gt0]\)。</p>
-  <p>由于 \(b_1\) 同时出现在三个分支里（\(\frac{\partial z_m}{\partial b_1}=I\)），根据多元链式法则，要把三个分支的贡献<b>相加</b>：</p>
-  <p>\[\frac{\partial\ell}{\partial b_1}=\sum_{m=1}^3\frac{\partial\ell}{\partial z_m}=(\hat y-y)\,W_2^T\odot\Big(\sum_{m=1}^3\mathbb 1[z_m\gt0]\Big)\]</p>
-  <p><b>易错：</b>漏掉求和、或把 \(W_2\) 的转置写错。共享参数 ⇒ 梯度是各处用到它的梯度之和（RNN、CNN 同理）。</p></div>
+          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>【零跳步拆解：为什么共享偏置要加三次？】</b><br>
+  • <b>第 1 步（过求和门）：</b>\(z_4 = W_2(a_1 + a_2 + a_3)\)，因为三个分支是直接相加进 \(z_4\) 的，所以每个分支拿到的上游梯度都一样：\(\frac{\partial\ell}{\partial a_m} = (\hat y - y)W_2^T\)（转置成列向量以对齐维度）。<br>
+  • <b>第 2 步（过 ReLU 门）：</b>\(a_m = \mathrm{ReLU}(z_m)\)，正数导数为 1、负数导数为 0，逐元素相乘得 \(\frac{\partial\ell}{\partial z_m} = (\hat y - y)W_2^T \odot \mathbb 1[z_m \gt 0]\)。<br>
+  • <b>第 3 步（并联分叉相加！）：</b>同一个 \(b_1\) 同时喂给了分支 1、分支 2、分支 3（分叉出 3 条通往损失 \(\ell\) 的路！），每条路 \(\frac{\partial z_m}{\partial b_1} = I\)，所以必须把 3 条路的梯度全部加起来：</p>
+  <p>\[\frac{\partial\ell}{\partial b_1} = \sum_{m=1}^3 \frac{\partial\ell}{\partial z_m} = (\hat y - y)\,W_2^T \odot \Big(\sum_{m=1}^3 \mathbb 1[z_m \gt 0]\Big)\]</p>
+  <p><b>规律总结：</b>凡是共享参数（这里的 \(b_1\)、RNN 里的 \(W_h\)、CNN 里的卷积核），反向传播一律是把所有用到它的位置算出的梯度<b>加起来</b>！</p></div>
           <div class="explain-en"><h4>✍️ Standard Full-Mark English Answer（考场英文满分作答）</h4><p>\(\partial\ell/\partial a_m=(\hat y-y)W_2^T\) for every branch, and \(\partial\ell/\partial z_m=(\hat y-y)W_2^T\odot\mathbb 1[z_m\gt0]\). Since \(b_1\) is shared by all three branches, the gradients add: \(\partial\ell/\partial b_1=\sum_{m=1}^3\partial\ell/\partial z_m\), i.e. component-wise \((\hat y-y)W_2[j]\sum_m\mathbb 1[z_m[j]\gt0]\).</p></div>
           <div class="rubric-box"><strong>🎯 模拟考自评采分点：</strong><ul><li>∂ℓ/∂z_m 正确 (3分)</li><li>识别共享参数需对三分支求和 (3分)</li></ul></div>
         </div>
@@ -3054,11 +3094,16 @@ code {
         <summary>👁️ 点击展开答案与中英双语详解 (Show Answer &amp; Bilingual Explanation)</summary>
         <div class="ans-body">
           <div class="quick-ans"><strong>✅ 最终答案速览 / Quick Answer：</strong> \(\frac{dL}{dW_o}=-2.883\)；\(\frac{dL}{dW_h}=7.047\)；\(\frac{dL}{dW_x}=[8.328,\ 10.891]\)。</div>
-          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>输出权重：</b>\(\frac{dL}{dW_o}=\frac{dL}{dy_4}h_4=(-5.125)(0.5625)=-2.883\)（损失只和 \(y_4\) 有关）。</p>
-  <p><b>沿时间反传（BPTT）：</b>因为 \(\mathrm{ReLU}'=1\)，\(\delta_t=\frac{dL}{dz_t}\)：\(\delta_4=5.125\)，\(\delta_3=\delta_4W_h=2.5625\)，\(\delta_2=1.28125\)，\(\delta_1=0.640625\)。</p>
-  <p><b>共享权重的梯度要把所有时间步相加：</b></p>
-  <p>\(\frac{dL}{dW_h}=\sum_t\delta_th_{t-1}=0.640625\cdot0+1.28125\cdot0.5+2.5625\cdot2.25+5.125\cdot0.125=7.047\)</p>
-  <p>\(\frac{dL}{dW_x}=\sum_t\delta_tx_t=0.640625[1,1]+1.28125[2,0]+2.5625[0,2]+5.125[1,1]=[8.328,\ 10.891]\)</p></div>
+          <div class="explain-zh"><h4>📖 零基础讲懂版中文详解</h4><p><b>① 输出权重 \(W_o\)（只在第 4 步影响损失）：</b>\(\frac{dL}{dW_o} = \frac{dL}{dy_4}\cdot\frac{dy_4}{dW_o} = (-5.125)\times h_4 = (-5.125)(0.5625) = \mathbf{-2.883}\)。</p>
+  <p><b>② 从 \(t=4\) 倒推每一步的“上游传回梯度 \(\delta_t = \frac{dL}{dz_t}\)”（BPTT 核心！）：</b><br>
+  因为前面 11(a) 算出来四个 \(z_t\) 全是正数，所以四个 ReLU 导数全是 \(1\)！每往回走一步只乘一次 \(W_h = 0.5\)：<br>
+  • \(\delta_4 = \frac{dL}{dh_4}\cdot 1 = \mathbf{5.125}\)；<br>
+  • \(\delta_3 = \delta_4 \cdot W_h = 5.125 \times 0.5 = \mathbf{2.5625}\)；<br>
+  • \(\delta_2 = \delta_3 \cdot W_h = 2.5625 \times 0.5 = \mathbf{1.28125}\)；<br>
+  • \(\delta_1 = \delta_2 \cdot W_h = 1.28125 \times 0.5 = \mathbf{0.640625}\)。</p>
+  <p><b>③ 共享权重 \(W_h\) 与 \(W_x\) 在 4 个时间步都被用到了，把 4 步的局部贡献全部加起来！</b></p>
+  <p>\(\frac{dL}{dW_h} = \sum_{t=1}^4 \delta_t h_{t-1} = 0.640625(0) + 1.28125(0.5) + 2.5625(2.25) + 5.125(0.125) = 0 + 0.6406 + 5.7656 + 0.6406 = \mathbf{7.047}\)；<br>
+  \(\frac{dL}{dW_x} = \sum_{t=1}^4 \delta_t x_t = 0.640625[1,1] + 1.28125[2,0] + 2.5625[0,2] + 5.125[1,1] = \mathbf{[8.328,\; 10.891]}\)。</p></div>
           <div class="explain-en"><h4>✍️ Standard Full-Mark English Answer（考场英文满分作答）</h4><p>\(dL/dW_o=-5.125\cdot0.5625=-2.883\). Back-propagating through time with \(\mathrm{ReLU}'=1\): \(\delta_4=5.125,\delta_3=2.5625,\delta_2=1.28125,\delta_1=0.640625\). Because weights are shared, sum over time: \(dL/dW_h=\sum_t\delta_th_{t-1}=7.047\) and \(dL/dW_x=\sum_t\delta_tx_t=[8.328,10.891]\).</p></div>
           <div class="rubric-box"><strong>🎯 模拟考自评采分点：</strong><ul><li>W_o 梯度 (2分)</li><li>δ_t 递推 (2分)</li><li>W_h 求和 (2分)</li><li>W_x 求和 (2分)</li></ul></div>
         </div>
