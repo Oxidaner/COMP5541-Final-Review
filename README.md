@@ -1,15 +1,3 @@
-# COMP5541 Machine Learning and Data Analytics · 期末通关复习站 (2026 Fall)
+# COMP5541 Final Review (Archived)
 
-- 📘 **[期末零基础通关讲义（从 0 讲懂版）](https://oxidaner.github.io/COMP5541-Final-Review/)** (`index.html`)
-- 📝 **[历年期末真题答案与中英双语详解（全部 7 套 · 80 小问）](https://oxidaner.github.io/COMP5541-Final-Review/answers.html)** (`answers.html`)
-
-## 内容亮点
-
-1. **严格以杨博教授（Prof. Bo Yang）期末复习课录音与 `L13_Summary.pdf` 为最高权重**：
-   - 完整覆盖 L01–L13 全部 **18 大核心算法**、课堂独门比喻与考场手算防坑口诀；
-   - 收录 **Quiz 1–3 共 60 道判断考点逐题校准表**（含根据课堂原声录音纠正的 5 道高频反直觉易错题）与 **15 道期末同款四选一仿真单选题**；
-   - 讲义内所有手算例题均为 **100% 全新原创同源题**（绝不剧透历年真题原题），内置 CNN/Conv3D/转置卷积参数尺寸实时验算器与梯度下降收敛模拟器。
-2. **题库全部 7 份历年期末真题无死角全覆盖**：
-   - **杨博教授主考秋季卷（3 套最高权重必刷）**：`2025/26 Sem I`、`2024/25 Sem I`、`2023/24 Sem I`；
-   - **暑期学期强化卷（4 套手算 BP / CNN 填表 / 简答加练）**：`2025/26 Sem III`、`2024/25 Sem III`、`2023/24 Sem III`、`2022/23 Sem III`；
-   - 每卷每道小问均配备：**英文原题 + 中文精译对照题干**、**高清矢量结构复原图**、默认折叠的 **「零基础讲懂版中文一步步推导 + 考场英文满分标准作答 + 模拟考自评采分点」**，支持按主考老师筛选与刷题掌握度本地打卡。
+This review site has been taken offline after the final exam.
