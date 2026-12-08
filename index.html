@@ -448,6 +448,39 @@ body {
   background: color-mix(in srgb, var(--bg-soft) 55%, transparent);
 }
 
+/* Mobile-friendly Personal Vocab Card */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+.vocab-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.52rem 0.78rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.vocab-en { font-weight: 700; color: var(--blue); }
+.vocab-zh { color: var(--text); text-align: right; transition: opacity 0.15s; }
+.vocab-grid.hide-zh .vocab-zh {
+  background: var(--bg-soft);
+  color: transparent;
+  border-radius: 4px;
+  user-select: none;
+}
+.vocab-grid.hide-zh .vocab-item.revealed .vocab-zh {
+  background: transparent;
+  color: var(--green);
+  font-weight: 700;
+}
+
 /* Past Exam Question Cards */
 .section-context {
   background: var(--bg-soft);
@@ -733,6 +766,7 @@ code {
       <div class="toc-card">
         <div class="toc-title"><span>📑 章节速跳导航</span></div>
         <ul class="toc-list">
+<li><a class="toc-link toc-sub" href="#sec-vocab">📱 路上速记：我的高频英文生词本（共 63 词）</a></li>
 <li><a class="toc-link" href="#mod-0">考场规则、哪些公式要背 vs 绝对不用背、符号防坑总表</a></li>
 <li><a class="toc-link toc-sub" href="#sec-0-1">0.1 期末卷长什么样？杨博老师的 4 条保命叮嘱</a></li>
 <li><a class="toc-link toc-sub" href="#sec-0-2">0.2 🎯 定心丸总表：全书到底哪几个公式【必须背】？哪几个【卷子会给…</a></li>
@@ -794,6 +828,18 @@ code {
     
       
       
+<section class="chapter" id="mod-vocab">
+  <article class="topic-card" id="sec-vocab">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:0.55rem;margin-bottom:0.55rem;">
+      <h3 style="margin:0;border:none;padding:0;">📱 路上速记：我的高频英文生词本（共 63 词）</h3>
+      <button class="ctrl-btn" id="vocab-hide-toggle" type="button">🙈 遮住中文（路上默背自测）</button>
+    </div>
+    <p style="margin:0.2rem 0 0.4rem;font-size:0.88rem;color:var(--text-muted);">点右上角按钮可遮住中文，单点任意词卡即可翻开核对，去考场路上刷两遍稳认题干！</p>
+    <div class="vocab-grid" id="personal-vocab-grid"><div class="vocab-item"><span class="vocab-en">Cross-Entropy</span><span class="vocab-zh">交叉熵</span></div><div class="vocab-item"><span class="vocab-en">Accuracy</span><span class="vocab-zh">准确率</span></div><div class="vocab-item"><span class="vocab-en">curse of dimensionality</span><span class="vocab-zh">维度灾难</span></div><div class="vocab-item"><span class="vocab-en">Variance</span><span class="vocab-zh">方差</span></div><div class="vocab-item"><span class="vocab-en">Basis Expansion</span><span class="vocab-zh">基扩展 / 基函数扩展</span></div><div class="vocab-item"><span class="vocab-en">Data Augmentation</span><span class="vocab-zh">数据增强</span></div><div class="vocab-item"><span class="vocab-en">scalar quantity</span><span class="vocab-zh">标量</span></div><div class="vocab-item"><span class="vocab-en">Gradient Descent</span><span class="vocab-zh">梯度下降</span></div><div class="vocab-item"><span class="vocab-en">converges</span><span class="vocab-zh">收敛</span></div><div class="vocab-item"><span class="vocab-en">smoothly</span><span class="vocab-zh">平滑地</span></div><div class="vocab-item"><span class="vocab-en">monotonically</span><span class="vocab-zh">单调地</span></div><div class="vocab-item"><span class="vocab-en">undamped oscillation</span><span class="vocab-zh">等幅震荡</span></div><div class="vocab-item"><span class="vocab-en">continuous divergence</span><span class="vocab-zh">持续发散</span></div><div class="vocab-item"><span class="vocab-en">regularization</span><span class="vocab-zh">正则化</span></div><div class="vocab-item"><span class="vocab-en">reduce the complexity</span><span class="vocab-zh">降低复杂度</span></div><div class="vocab-item"><span class="vocab-en">Cross-Validation</span><span class="vocab-zh">交叉验证</span></div><div class="vocab-item"><span class="vocab-en">Logistic Regression</span><span class="vocab-zh">逻辑回归</span></div><div class="vocab-item"><span class="vocab-en">Linear Regression</span><span class="vocab-zh">线性回归</span></div><div class="vocab-item"><span class="vocab-en">decision boundary</span><span class="vocab-zh">决策边界</span></div><div class="vocab-item"><span class="vocab-en">Prior</span><span class="vocab-zh">先验</span></div><div class="vocab-item"><span class="vocab-en">likelihood</span><span class="vocab-zh">似然</span></div><div class="vocab-item"><span class="vocab-en">Conditional independence</span><span class="vocab-zh">条件独立</span></div><div class="vocab-item"><span class="vocab-en">Skip missing values</span><span class="vocab-zh">跳过缺失值</span></div><div class="vocab-item"><span class="vocab-en">Discriminative</span><span class="vocab-zh">判别式</span></div><div class="vocab-item"><span class="vocab-en">Generative</span><span class="vocab-zh">生成式</span></div><div class="vocab-item"><span class="vocab-en">matrix</span><span class="vocab-zh">矩阵</span></div><div class="vocab-item"><span class="vocab-en">nonlinear activation function</span><span class="vocab-zh">非线性激活函数</span></div><div class="vocab-item"><span class="vocab-en">vanishing gradient</span><span class="vocab-zh">梯度消失 (Sigmoid)</span></div><div class="vocab-item"><span class="vocab-en">not zero-centered</span><span class="vocab-zh">非 0 中心 (Sigmoid)</span></div><div class="vocab-item"><span class="vocab-en">negative</span><span class="vocab-zh">负数</span></div><div class="vocab-item"><span class="vocab-en">Piecewise Linear</span><span class="vocab-zh">分段线性函数</span></div><div class="vocab-item"><span class="vocab-en">derivative</span><span class="vocab-zh">导数</span></div><div class="vocab-item"><span class="vocab-en">Backpropagation</span><span class="vocab-zh">反向传播</span></div><div class="vocab-item"><span class="vocab-en">Mini-batch SGD / Momentum</span><span class="vocab-zh">小批量随机梯度下降 / 动量法（优化器）</span></div><div class="vocab-item"><span class="vocab-en">SGD with Momentum</span><span class="vocab-zh">带动量的随机梯度下降（动量法）</span></div><div class="vocab-item"><span class="vocab-en">Sparse Weights</span><span class="vocab-zh">稀疏参数</span></div><div class="vocab-item"><span class="vocab-en">Convolution</span><span class="vocab-zh">卷积</span></div><div class="vocab-item"><span class="vocab-en">Kernel / Filter</span><span class="vocab-zh">卷积核</span></div><div class="vocab-item"><span class="vocab-en">Receptive Field</span><span class="vocab-zh">感受野</span></div><div class="vocab-item"><span class="vocab-en">Channel</span><span class="vocab-zh">通道</span></div><div class="vocab-item"><span class="vocab-en">Local Connectivity</span><span class="vocab-zh">局部连接</span></div><div class="vocab-item"><span class="vocab-en">Weight Sharing</span><span class="vocab-zh">权值共享</span></div><div class="vocab-item"><span class="vocab-en">Stride</span><span class="vocab-zh">步长</span></div><div class="vocab-item"><span class="vocab-en">Translation invariance</span><span class="vocab-zh">平移不变性</span></div><div class="vocab-item"><span class="vocab-en">Rotation invariance</span><span class="vocab-zh">旋转不变性</span></div><div class="vocab-item"><span class="vocab-en">parameter</span><span class="vocab-zh">参数</span></div><div class="vocab-item"><span class="vocab-en">Exploding Gradient</span><span class="vocab-zh">梯度爆炸</span></div><div class="vocab-item"><span class="vocab-en">Cell State (c_t)</span><span class="vocab-zh">长期记忆传送带 / 细胞状态</span></div><div class="vocab-item"><span class="vocab-en">Self-loops</span><span class="vocab-zh">自环</span></div><div class="vocab-item"><span class="vocab-en">asymmetric</span><span class="vocab-zh">不对称的</span></div><div class="vocab-item"><span class="vocab-en">normalization</span><span class="vocab-zh">归一化</span></div><div class="vocab-item"><span class="vocab-en">manually annotated</span><span class="vocab-zh">人工标注</span></div><div class="vocab-item"><span class="vocab-en">Autoencoder</span><span class="vocab-zh">自编码器</span></div><div class="vocab-item"><span class="vocab-en">Bottleneck (h)</span><span class="vocab-zh">瓶颈向量</span></div><div class="vocab-item"><span class="vocab-en">Transposed Convolution</span><span class="vocab-zh">转置卷积</span></div><div class="vocab-item"><span class="vocab-en">Capsule Networks</span><span class="vocab-zh">胶囊网络</span></div><div class="vocab-item"><span class="vocab-en">Squash</span><span class="vocab-zh">压缩函数</span></div><div class="vocab-item"><span class="vocab-en">Dynamic Routing</span><span class="vocab-zh">动态路由</span></div><div class="vocab-item"><span class="vocab-en">Trajectory / Episode</span><span class="vocab-zh">轨迹</span></div><div class="vocab-item"><span class="vocab-en">Reward</span><span class="vocab-zh">奖励</span></div><div class="vocab-item"><span class="vocab-en">Delayed Reward</span><span class="vocab-zh">延迟奖励</span></div><div class="vocab-item"><span class="vocab-en">Policy Gradient</span><span class="vocab-zh">策略梯度</span></div><div class="vocab-item"><span class="vocab-en">Credit Assignment</span><span class="vocab-zh">功劳回传 / 信用分配</span></div></div>
+  </article>
+</section>
+
+
 <section class="chapter" id="mod-0">
   <div class="chapter-header">
     <span class="chapter-badge">Module 0 · 考前先看这一章就够定心了</span>
@@ -2348,6 +2394,22 @@ document.addEventListener("DOMContentLoaded", function() {
       if (el) el.addEventListener("input", simGD);
     });
     simGD();
+  }
+
+  // 11. Personal Vocab Quiz Toggle (Hide/Reveal Chinese)
+  const vocabToggleBtn = document.getElementById("vocab-hide-toggle");
+  const vocabGrid = document.getElementById("personal-vocab-grid");
+  if (vocabToggleBtn && vocabGrid) {
+    vocabToggleBtn.addEventListener("click", () => {
+      const hidden = vocabGrid.classList.toggle("hide-zh");
+      vocabGrid.querySelectorAll(".vocab-item").forEach(el => el.classList.remove("revealed"));
+      vocabToggleBtn.textContent = hidden ? "👁️ 恢复显示全部中文" : "🙈 遮住中文（路上默背自测）";
+    });
+    vocabGrid.querySelectorAll(".vocab-item").forEach(el => {
+      el.addEventListener("click", () => {
+        if (vocabGrid.classList.contains("hide-zh")) el.classList.toggle("revealed");
+      });
+    });
   }
 });
 </script>
